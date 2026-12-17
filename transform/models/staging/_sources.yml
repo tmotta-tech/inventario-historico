@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: Coletas carregadas por src/inventario/carga.py, exatamente como vieram do coletor.
+    tables:
+      - name: coletas_inventario
+        description: Uma linha por equipamento que respondeu ao SNMP, por dia.
+      - name: cargas
+        description: Uma linha por dia com coleta carregada (arquivo, hash e quantidade de linhas).

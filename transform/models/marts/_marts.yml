@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: dim_equipamento
+    description: >
+      Dimensão de equipamentos com histórico completo (SCD tipo 2). Uma linha
+      por versão; valido_ate é exclusivo e nulo na versão vigente. O próprio
+      PostgreSQL impede versões sobrepostas com uma restrição de exclusão (GiST).
+    columns:
+      - name: sk_equipamento
+        data_tests: [unique, not_null]
+      - name: serial
+        data_tests: [not_null]
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["ativo", "sem_resposta", "baixado"]
+
+  - name: fct_mudancas
+    description: Uma linha por mudança, com o tipo e o "de -> para" de cada atributo.
+    columns:
+      - name: sk_equipamento
+        data_tests:
+          - unique
+          - relationships:
+              arguments:
+                to: ref('dim_equipamento')
+                field: sk_equipamento
+      - name: tipo
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["instalacao", "baixa", "reativacao", "sem_resposta", "retorno", "multiplas",
+                         "renomeacao", "mudanca_local", "atualizacao_firmware", "troca_ip", "troca_modelo"]
+
+  - name: fct_inventario_diario
+    description: Fotografia diária por site.

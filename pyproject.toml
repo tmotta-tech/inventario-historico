@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inventario-historico"
+version = "0.1.0"
+description = "Inventário de rede com histórico completo (SCD tipo 2): coletas SNMP fictícias, PostgreSQL e dbt"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["psycopg[binary]>=3.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "dbt-core>=1.9", "dbt-postgres>=1.9"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

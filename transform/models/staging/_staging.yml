@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_coletas
+    description: Uma linha por equipamento por dia, com nome, serial, local e firmware normalizados.
+    columns:
+      - name: serial
+        data_tests: [not_null]
+      - name: data_coleta
+        data_tests: [not_null]
+      - name: fabricante
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Cisco", "Aruba"]
+      - name: firmware
+        data_tests: [not_null]
+  - name: stg_dias_coleta
+    columns:
+      - name: data_coleta
+        data_tests: [unique, not_null]
